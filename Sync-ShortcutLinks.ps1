@@ -122,6 +122,10 @@ if (-not (Test-Path $Source)) {
     exit 1
 }
 
+# Source/Destination をフルパスに正規化（区切りを \ に統一）
+$Source = [System.IO.Path]::GetFullPath($Source)
+$Destination = [System.IO.Path]::GetFullPath($Destination)
+
 # Destination の親フォルダが存在するか確認
 $destParent = Split-Path $Destination -Parent
 if ($destParent -and -not (Test-Path $destParent)) {
